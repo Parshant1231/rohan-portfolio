@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rohan - Building the next generation of startups with intent, product thinking, and founder-level ambition."
+    />
+    <title>Rohan — Building with intent.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: '#0B0B0F',
+              surface: '#111827',
+              purple: '#6D28D9',
+              glow: '#A78BFA',
+              gold: '#F59E0B',
+            },
+            boxShadow: {
+              glow: '0 0 80px rgba(109, 40, 217, 0.35)',
+              soft: '0 20px 80px rgba(0, 0, 0, 0.45)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              float: 'float 9s ease-in-out infinite',
+              slowpulse: 'slowpulse 8s ease-in-out infinite',
+              sheen: 'sheen 10s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+                '50%': { transform: 'translate3d(0, -14px, 0)' },
+              },
+              slowpulse: {
+                '0%, 100%': { opacity: '0.45' },
+                '50%': { opacity: '0.8' },
+              },
+              sheen: {
+                '0%': { backgroundPosition: '0% 50%' },
+                '100%': { backgroundPosition: '200% 50%' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(109, 40, 217, 0.22), transparent 28%),
+          radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.16), transparent 24%),
+          radial-gradient(circle at 50% 100%, rgba(245, 158, 11, 0.08), transparent 26%),
+          #0b0b0f;
+      }
+
+      .grid-overlay {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 92%);
+      }
+
+      .glass {
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.42));
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #ffffff 0%, #a78bfa 28%, #6d28d9 70%, #f59e0b 120%);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 {
+        transition-delay: 90ms;
+      }
+
+      .reveal-delay-2 {
+        transition-delay: 160ms;
+      }
+
+      .reveal-delay-3 {
+        transition-delay: 230ms;
+      }
+
+      .shine {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .shine::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.14) 45%, transparent 70%);
+        transform: translateX(-120%);
+        transition: transform 700ms ease;
+      }
+
+      .shine:hover::before {
+        transform: translateX(120%);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-white antialiased selection:bg-violet-400/30 selection:text-white">
+    <div class="fixed inset-0 grid-overlay pointer-events-none opacity-40"></div>
+    <div class="fixed inset-x-0 top-0 h-24 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+
+    <header class="sticky top-0 z-50 border-b border-white/5 bg-[#0B0B0F]/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+        <a href="#top" class="group flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/6 ring-1 ring-white/10 shadow-glow">
+            <span class="text-sm font-semibold text-white">R</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold tracking-[0.22em] text-white/90 uppercase">Rohan</p>
+            <p class="text-xs text-white/45">Building with intent.</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm text-white/65 md:flex">
+          <a class="transition hover:text-white" href="#about">About</a>
+          <a class="transition hover:text-white" href="#journey">Journey</a>
+          <a class="transition hover:text-white" href="#builds">Builds</a>
+          <a class="transition hover:text-white" href="#connect">Connect</a>
+        </nav>
+
+        <a
+          href="#connect"
+          class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-violet-300/30 hover:bg-white/10"
+        >
+          Let's connect
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-0">
+          <div class="absolute left-1/2 top-[-16rem] h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(109,40,217,0.34),transparent_62%)] blur-3xl animate-slowpulse"></div>
+          <div class="absolute right-[8%] top-[15%] h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.24),transparent_65%)] blur-3xl animate-float"></div>
+          <div class="absolute left-[10%] bottom-[8%] h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.14),transparent_68%)] blur-3xl animate-float [animation-delay:2s]"></div>
+        </div>
+
+        <div class="relative mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-20 lg:px-8 lg:pb-28 lg:pt-24">
+          <div class="mx-auto max-w-4xl">
+            <div class="reveal inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-xl">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.7)]"></span>
+              Selected for Indian Startup School Bootcamp Cohort 2026
+            </div>
+
+            <h1 class="reveal reveal-delay-1 mt-8 max-w-4xl text-5xl font-semibold tracking-[-0.05em] text-balance sm:text-6xl lg:text-7xl">
+              <span class="gradient-text">Building the Next Generation of Startups</span>
+            </h1>
+
+            <p class="reveal reveal-delay-2 mt-6 max-w-2xl text-lg leading-8 text-white/72 sm:text-xl">
+              Rohan is a founder-in-the-making, selected into the Indian Startup School Bootcamp Cohort 2026 through a competitive assessment and interview process designed for serious builders.
+            </p>
+
+            <div class="reveal reveal-delay-3 mt-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="#builds"
+                class="shine inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-violet-100"
+              >
+                View Work
+              </a>
+              <a
+                href="#connect"
+                class="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white/90 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-violet-300/30 hover:bg-white/10"
+              >
+                Let’s Connect
+              </a>
+            </div>
+
+            <div class="reveal reveal-delay-3 mt-14 grid gap-4 sm:grid-cols-3">
+              <div class="glass rounded-3xl p-5 shadow-soft">
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Focus</p>
+                <p class="mt-3 text-lg font-semibold text-white">Products that scale</p>
+                <p class="mt-2 text-sm leading-6 text-white/60">From idea to MVP to early traction.</p>
+              </div>
+              <div class="glass rounded-3xl p-5 shadow-soft">
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Approach</p>
+                <p class="mt-3 text-lg font-semibold text-white">Vision with execution</p>
+                <p class="mt-2 text-sm leading-6 text-white/60">Clarity, speed, and product intuition.</p>
+              </div>
+              <div class="glass rounded-3xl p-5 shadow-soft">
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Status</p>
+                <p class="mt-3 text-lg font-semibold text-white">Founder-track profile</p>
+                <p class="mt-2 text-sm leading-6 text-white/60">Built for collaborators and investors.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div class="reveal">
+            <p class="text-sm font-medium uppercase tracking-[0.24em] text-violet-300/80">About</p>
+            <h2 class="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+              A founder narrative, not a resume.
+            </h2>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
+              Rohan is building toward the kind of company that starts with a sharp insight, moves fast through MVP execution, and earns trust through product quality. The Indian Startup School Bootcamp 2026 selection reinforces a trajectory shaped by ambition, discipline, and a clear founder mindset.
+            </p>
+            <p class="mt-5 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
+              He cares about solving real problems, testing ideas in the market, and turning early momentum into scalable outcomes. The goal is not to look busy. The goal is to build something that matters.
+            </p>
+          </div>
+
+          <div class="reveal reveal-delay-1 glass rounded-[2rem] p-6 shadow-soft">
+            <div class="flex items-center justify-between border-b border-white/8 pb-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Founder posture</p>
+                <p class="mt-2 text-xl font-semibold">Vision-first, execution-ready</p>
+              </div>
+              <div class="rounded-2xl border border-gold/20 bg-gold/10 px-3 py-2 text-xs font-semibold text-gold">
+                Premium
+              </div>
+            </div>
+            <div class="mt-5 space-y-4 text-sm leading-7 text-white/66">
+              <div class="rounded-2xl bg-white/4 p-4 ring-1 ring-white/6">
+                <span class="text-white">Selected into a selective bootcamp.</span> The signal: competitive filtering with real founder potential.
+              </div>
+              <div class="rounded-2xl bg-white/4 p-4 ring-1 ring-white/6">
+                <span class="text-white">Builds with intent.</span> Each move is aimed at product clarity, traction, and durable value.
+              </div>
+              <div class="rounded-2xl bg-white/4 p-4 ring-1 ring-white/6">
+                <span class="text-white">Ambition with structure.</span> Strategic thinking paired with an execution-oriented approach.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div class="reveal flex items-end justify-between gap-6">
+          <div>
+            <p class="text-sm font-medium uppercase tracking-[0.24em] text-violet-300/80">Journey</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Credentials that signal founder readiness.</h2>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-2">
+          <article class="reveal glass rounded-[1.75rem] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-300/20">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Achievement</p>
+                <h3 class="mt-2 text-2xl font-semibold">Indian Startup School Bootcamp Cohort 2026</h3>
+              </div>
+              <span class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">Selected</span>
+            </div>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-white/65">
+              Admission into a selective startup program focused on MVP development, product-market fit, fundraising strategy, and scalable startup building.
+            </p>
+          </article>
+
+          <article class="reveal reveal-delay-1 glass rounded-[1.75rem] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-300/20">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-white/40">Evaluation</p>
+                <h3 class="mt-2 text-2xl font-semibold">Competitive assessment + interview</h3>
+              </div>
+              <span class="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">Verified signal</span>
+            </div>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-white/65">
+              The selection reflects judgment under pressure, clarity of thought, and an ability to communicate a serious startup trajectory.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div class="reveal">
+          <p class="text-sm font-medium uppercase tracking-[0.24em] text-violet-300/80">Focus Areas</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Visual, strategic, and built for velocity.</h2>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <div class="reveal glass rounded-[1.75rem] p-6 shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 ring-1 ring-violet-300/15">
+              <span class="text-lg font-semibold text-violet-200">01</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">Product Thinking</h3>
+            <p class="mt-3 text-sm leading-7 text-white/62">Framing problems precisely, prioritizing signal, and shaping products users actually want.</p>
+          </div>
+          <div class="reveal reveal-delay-1 glass rounded-[1.75rem] p-6 shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 ring-1 ring-violet-300/15">
+              <span class="text-lg font-semibold text-violet-200">02</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">MVP Development</h3>
+            <p class="mt-3 text-sm leading-7 text-white/62">Moving from concept to lean, testable, investor-visible product quickly.</p>
+          </div>
+          <div class="reveal reveal-delay-2 glass rounded-[1.75rem] p-6 shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 ring-1 ring-violet-300/15">
+              <span class="text-lg font-semibold text-violet-200">03</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">Web Development</h3>
+            <p class="mt-3 text-sm leading-7 text-white/62">Shipping polished digital experiences that feel modern, premium, and fast.</p>
+          </div>
+          <div class="reveal reveal-delay-3 glass rounded-[1.75rem] p-6 shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-500/15 ring-1 ring-violet-300/15">
+              <span class="text-lg font-semibold text-violet-200">04</span>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">Startup Strategy</h3>
+            <p class="mt-3 text-sm leading-7 text-white/62">Thinking through positioning, traction loops, and the path toward scale.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="builds" class="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div class="reveal flex items-end justify-between gap-6">
+          <div>
+            <p class="text-sm font-medium uppercase tracking-[0.24em] text-violet-300/80">Projects</p>
+            <h2 class="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Placeholder builds with startup energy.</h2>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          <article class="reveal glass rounded-[1.75rem] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-300/20">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/40">Problem</p>
+            <h3 class="mt-2 text-2xl font-semibold">Signal fragmentation for early founders</h3>
+            <p class="mt-4 text-sm leading-7 text-white/65">A lightweight platform that turns scattered notes, tasks, and user feedback into a clean decision system.</p>
+            <div class="mt-6 rounded-2xl border border-white/8 bg-white/4 p-4 text-sm text-white/70">
+              <span class="text-white">Solution:</span> A focused workflow for prioritizing experiments.
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-1 glass rounded-[1.75rem] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-300/20">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/40">Problem</p>
+            <h3 class="mt-2 text-2xl font-semibold">Slow MVP validation</h3>
+            <p class="mt-4 text-sm leading-7 text-white/65">A builder-friendly launch system designed to reduce time-to-test for new product concepts.</p>
+            <div class="mt-6 rounded-2xl border border-white/8 bg-white/4 p-4 text-sm text-white/70">
+              <span class="text-white">Solution:</span> Rapid prototype loops with clear user feedback.
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-2 glass rounded-[1.75rem] p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-violet-300/20">
+            <p class="text-xs uppercase tracking-[0.2em] text-white/40">Impact</p>
+            <h3 class="mt-2 text-2xl font-semibold">Investor-ready storytelling</h3>
+            <p class="mt-4 text-sm leading-7 text-white/65">A premium pitch narrative layer that communicates traction, clarity, and ambition with confidence.</p>
+            <div class="mt-6 rounded-2xl border border-gold/15 bg-gold/10 p-4 text-sm text-white/75">
+              <span class="text-gold">Impact:</span> Stronger trust in the founder and the opportunity.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="connect" class="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div class="reveal glass rounded-[2rem] p-8 shadow-soft sm:p-10 lg:p-12">
+          <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div>
+              <p class="text-sm font-medium uppercase tracking-[0.24em] text-violet-300/80">Let’s Connect</p>
+              <h2 class="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">If you're building something ambitious or want to collaborate, let's connect.</h2>
+              <p class="mt-5 max-w-xl text-base leading-8 text-white/66">
+                Minimal, direct, and focused on meaningful opportunities. Open to conversations around products, partnerships, and founder-level collaboration.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <a
+                href="mailto:rohan@example.com?subject=Let%27s%20connect"
+                class="shine inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-4 text-sm font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-violet-100"
+              >
+                Email Rohan
+              </a>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white/82 transition hover:border-violet-300/25 hover:bg-white/10"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="#"
+                  class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white/82 transition hover:border-violet-300/25 hover:bg-white/10"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/6 py-8">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 text-sm text-white/48 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <p>Rohan — Building with intent.</p>
+        <p class="text-white/30">Designed for a founder trajectory.</p>
+      </div>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
